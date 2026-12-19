@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@keyframes web-service-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes web-service-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .web-service-drawer[open] {
+    animation: web-service-slide-in 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .web-service-drawer[open] .web-service-card {
+    animation: web-service-card-float 4s ease-in-out infinite;
+  }
+}
+
+@theme {
+  --font-sans: 'Yekan Bakh', sans-serif;
+  --font-system: system-ui, sans-serif;
+  --color-brand-orange: #FF9A3C;
+  --color-brand-orange-tint: light-dark(#fff4ea, #30251f);
+  --color-brand-orange-bar: light-dark(#ffddbd, #80512f);
+  --color-hero-ink: light-dark(#09152d, #f1f5fb);
+  --color-hero-muted: light-dark(#41536e, #aebbd0);
+  --color-canvas: light-dark(#fdfdfd, #0d1421);
+  --color-panel: light-dark(#fff, #161f30);
+  --color-panel-muted: light-dark(#fafbfc, #111a2a);
+  --color-panel-hover: #202c41;
+  --color-divider: #303e54;
+  --color-on-brand: #261709;
+}
+
+@theme inline {
+  --animate-hero-badge: hero-badge 24s linear var(--hero-badge-delay, 0s) infinite;
+  --animate-check-blink: check-blink 1.4s ease-in-out infinite;
+  --animate-performance-dot: performance-dot 1.4s steps(1, end) infinite;
+  --animate-hero-float: hero-float 3s ease-in-out infinite;
+
+  @keyframes performance-dot {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes check-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes hero-badge {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    10%, 64% {
+      opacity: 1;
+    }
+    74% {
+      opacity: 0;
+    }
+    83.333%, 100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  @font-face {
+    font-family: Yekan Bakh;
+    src: url('./assets/fonts/YekanBakh-Regular.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Yekan Bakh;
+    src: url('./assets/fonts/YekanBakh-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Yekan Bakh;
+    src: url('./assets/fonts/YekanBakh-Bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Yekan Bakh;
+    src: url('./assets/fonts/YekanBakh-Black.woff') format('woff');
+    font-weight: 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Yekan Bakh;
+    src: url('./assets/fonts/YekanBakh-ExtraBlack.woff') format('woff');
+    font-weight: 900;
+    font-display: swap;
+  }
+}

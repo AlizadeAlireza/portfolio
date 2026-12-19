@@ -1,0 +1,142 @@
+.web-build {
+  container: web-build / inline-size;
+  overflow: hidden;
+}
+
+.web-build__journey {
+  position: relative;
+  margin-top: 40px;
+}
+
+.web-build__wave {
+  display: none;
+}
+
+.web-build__steps {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0 24px;
+  list-style: none;
+}
+
+.web-build__step {
+  --step-color: #ff8000;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.web-build__step--purple {
+  --step-color: #5840f5;
+}
+
+.web-build__marker {
+  position: relative;
+  text-align: center;
+}
+
+.web-build__step-label {
+  margin-bottom: 12px;
+  color: var(--step-color);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.web-build__number {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-inline: auto;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--step-color);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  transform: rotate(-3deg);
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--step-color) 16%, transparent);
+}
+
+.web-build__step--purple .web-build__number {
+  transform: rotate(3deg);
+}
+
+.web-build__card {
+  position: relative;
+  border: 1px solid light-dark(#e2e8f0, #303e54);
+  border-radius: 16px;
+  padding: 22px 18px;
+  background: var(--color-panel);
+  box-shadow: 0 2px 3px #09152d0d;
+}
+
+.web-build__wave-edge {
+  fill: light-dark(#fffaf5, #241f26);
+}
+
+.web-build__wave-fill {
+  fill: light-dark(#f8f8fd, #1a2035);
+}
+
+.web-build__track {
+  stroke: light-dark(#dfe5f0, #3c4761);
+}
+
+@keyframes web-build-line-fill {
+  0%, 8% { stroke-dashoffset: -1; opacity: 1; }
+  80%, 92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .web-service-drawer[open] .web-build__progress {
+    stroke-dasharray: 1;
+    animation: web-build-line-fill 7s linear infinite;
+  }
+}
+
+@container web-build (min-width: 760px) {
+  .web-build__journey {
+    margin-top: 64px;
+  }
+
+  .web-build__wave {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 460px;
+    pointer-events: none;
+  }
+
+  .web-build__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 32px;
+  }
+
+  .web-build__step {
+    display: block;
+    text-align: center;
+  }
+
+  .web-build__step:nth-child(even) {
+    margin-top: 110px;
+  }
+
+  .web-build__number {
+    width: 64px;
+    height: 64px;
+  }
+
+  .web-build__card {
+    margin-top: 30px;
+    padding: 24px 16px;
+  }
+}
