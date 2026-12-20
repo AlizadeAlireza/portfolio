@@ -14,7 +14,7 @@ export default function WebBuildProcess({ content }: { content: ServiceContent }
   return (
     <section aria-labelledby="web-build-title" className="web-build bg-panel py-12 text-hero-ink sm:py-16" dir="rtl">
       <div className="px-6 text-center sm:px-9">
-        <h2 id="web-build-title" className="text-3xl font-black sm:text-4xl">{content.processTitle}</h2>
+        <h3 id="web-build-title" className="text-3xl font-black sm:text-4xl">{content.processTitle}</h3>
         <div aria-hidden="true" className="mx-auto mt-4 h-1 w-20 rounded-full bg-linear-to-r from-[#ff8000] to-[#5840f5]" />
       </div>
 
@@ -40,7 +40,7 @@ export default function WebBuildProcess({ content }: { content: ServiceContent }
                 <span className="web-build__number">{step.number}</span>
               </div>
               <div className="web-build__card">
-                <h3 className="text-lg leading-relaxed font-bold">{step.title}</h3>
+                <h4 className="text-lg leading-relaxed font-bold">{step.title}</h4>
                 <p className="mt-3 text-sm leading-7 text-hero-muted">{step.description}</p>
               </div>
             </li>

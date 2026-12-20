@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -26,6 +28,7 @@
   --font-sans: 'Yekan Bakh', sans-serif;
   --font-system: system-ui, sans-serif;
   --color-brand-orange: #FF9A3C;
+  --color-brand-accent: light-dark(#a85015, #ff9a3c);
   --color-brand-orange-tint: light-dark(#fff4ea, #30251f);
   --color-brand-orange-bar: light-dark(#ffddbd, #80512f);
   --color-hero-ink: light-dark(#09152d, #f1f5fb);
@@ -77,9 +80,28 @@
   }
 }
 
+[data-motion-paused="true"] :not(.web-service-drawer) {
+  animation-play-state: paused !important;
+}
+
+[data-motion-paused="true"] .web-service-drawer[open] {
+  animation: none;
+}
+
 @layer base {
   :root {
     color-scheme: light;
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  :where(a, button, summary, select, input, textarea):focus-visible {
+    scroll-margin-top: 5rem;
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+  }
+
+  @media (width >= 48rem) {
+    :root { scroll-padding-bottom: 0; }
   }
 
   :root[data-theme="dark"] {
@@ -88,31 +110,31 @@
 
   @font-face {
     font-family: Yekan Bakh;
-    src: url('./assets/fonts/YekanBakh-Regular.woff') format('woff');
+    src: url('./assets/fonts/YekanBakh-Regular.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: Yekan Bakh;
-    src: url('./assets/fonts/YekanBakh-SemiBold.woff') format('woff');
+    src: url('./assets/fonts/YekanBakh-SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-display: swap;
   }
   @font-face {
     font-family: Yekan Bakh;
-    src: url('./assets/fonts/YekanBakh-Bold.woff') format('woff');
+    src: url('./assets/fonts/YekanBakh-Bold.woff2') format('woff2');
     font-weight: 700;
     font-display: swap;
   }
   @font-face {
     font-family: Yekan Bakh;
-    src: url('./assets/fonts/YekanBakh-Black.woff') format('woff');
+    src: url('./assets/fonts/YekanBakh-Black.woff2') format('woff2');
     font-weight: 800;
     font-display: swap;
   }
   @font-face {
     font-family: Yekan Bakh;
-    src: url('./assets/fonts/YekanBakh-ExtraBlack.woff') format('woff');
+    src: url('./assets/fonts/YekanBakh-ExtraBlack.woff2') format('woff2');
     font-weight: 900;
     font-display: swap;
   }

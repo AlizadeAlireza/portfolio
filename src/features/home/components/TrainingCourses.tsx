@@ -6,7 +6,9 @@ type Course = {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image: string
+  width: number
+  height: number;
   level: string;
   duration?: string;
   url?: string;
@@ -22,6 +24,8 @@ const courses: Course[] = [
     description:
       "با مفاهیم پایه بلاکچین، کاربرد قراردادهای هوشمند و نقش کیف پول در انجام تراکنش‌ها آشنا شوید.",
     image: blockchainImage,
+    width: 267,
+    height: 150,
     level: "مقدماتی",
     duration: "۲ ساعت",
     url: "https://maktabkhooneh.org/course/آموزش-مقدماتی-بلاکچین-تراکنش-زبان-ساده-mk12163/",
@@ -34,6 +38,8 @@ const courses: Course[] = [
     description:
       "با ساختار زبان سالیدیتی آشنا شوید و اولین قرارداد هوشمند خود را بنویسید و آزمایش کنید.",
     image: solidityIntroImage,
+    width: 267,
+    height: 150,
     level: "مقدماتی",
     duration: "۴ ساعت",
     url: "https://maktabkhooneh.org/course/آموزش-برنامه-نویسی-بلاکچین-سالیدیتی-mk12647/",
@@ -46,6 +52,8 @@ const courses: Course[] = [
     description:
       "مهارت‌های سالیدیتی خود را با ساخت و آزمایش قراردادهای هوشمند پیچیده‌تر گسترش دهید.",
     image: solidityIntermediateImage,
+    width: 800,
+    height: 341,
     level: "متوسط",
     status: "coming-soon",
   },
@@ -83,18 +91,22 @@ function CourseCard({ course }: { course: Course }) {
 
   return (
     <article
+      id={`course-${course.id}`}
+      tabIndex={-1}
       aria-labelledby={titleId}
-      className={`group/course relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e7eaf0] dark:border-divider shadow-[0_8px_24px_#09152d0d] ${available ? "bg-panel hover:z-10 hover:shadow-[0_14px_32px_#09152d1a] motion-safe:transition motion-safe:duration-200 motion-safe:hover:scale-[1.035]" : "bg-[#f3f4f6] dark:bg-panel-hover text-[#4b5563] dark:text-hero-muted grayscale"}`}
+      className={`group/course relative scroll-mt-24 flex h-full flex-col overflow-hidden rounded-2xl border border-[#e7eaf0] dark:border-divider shadow-[0_8px_24px_#09152d0d] ${available ? "bg-panel hover:z-10 hover:shadow-[0_14px_32px_#09152d1a] motion-safe:transition motion-safe:duration-200 motion-safe:hover:scale-[1.035]" : "bg-[#f3f4f6] dark:bg-panel-hover text-[#4b5563] dark:text-hero-muted grayscale"}`}
     >
       <div className="relative aspect-[2.35] overflow-hidden bg-hero-ink dark:bg-[#121c2c]">
         <img
           src={course.image}
           alt=""
+          width={course.width}
+          height={course.height}
           loading="lazy"
           decoding="async"
           className="size-full object-cover"
         />
-        <span className="absolute end-3 top-3 rounded-full bg-brand-orange px-3 py-1 text-xs font-extrabold text-white dark:text-on-brand sm:text-sm">
+        <span className="absolute end-3 top-3 rounded-full bg-brand-orange px-3 py-1 text-xs font-extrabold text-on-brand sm:text-sm">
           {available ? `دوره ${course.level}` : "به زودی"}
         </span>
       </div>
@@ -102,7 +114,7 @@ function CourseCard({ course }: { course: Course }) {
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <h3
           id={titleId}
-          className={`text-[1.375rem] leading-[1.4] font-bold ${available ? "transition-colors group-hover/course:text-brand-orange group-focus-within/course:text-brand-orange motion-reduce:transition-none" : ""}`}
+          className={`text-[1.375rem] leading-[1.4] font-bold ${available ? "transition-colors group-hover/course:text-brand-accent group-focus-within/course:text-brand-accent motion-reduce:transition-none" : ""}`}
         >
           {course.title}
         </h3>
@@ -138,8 +150,8 @@ function CourseCard({ course }: { course: Course }) {
             href={course.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`مشاهده دوره ${course.title} در مکتب‌خونه`}
-            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white dark:text-on-brand transition-colors hover:bg-brand-orange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+            aria-label={`مشاهده دوره در مکتب‌خونه: ${course.title}`}
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-on-brand transition-colors hover:bg-brand-orange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
             مشاهده دوره در مکتب‌خونه
           </a>
@@ -153,6 +165,7 @@ export default function TrainingCourses() {
   return (
     <section
       id="courses"
+      tabIndex={-1}
       aria-labelledby="training-courses-title"
       className="scroll-mt-24 bg-canvas bg-[radial-gradient(ellipse_at_8%_0%,var(--color-brand-orange-tint),transparent_35%)] py-12 text-hero-ink sm:py-16 lg:py-[4.5rem]"
     >

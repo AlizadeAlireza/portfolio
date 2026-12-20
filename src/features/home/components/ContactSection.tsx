@@ -8,8 +8,8 @@ const services = [
 ]
 const steps = ['انتخاب خدمت', 'جزئیات پروژه', 'اطلاعات تماس']
 const contactEmail = 'codekilidofficial@gmail.com'
-const fieldClass = 'mt-2 block w-full rounded-xl border border-[#dce2e9] dark:border-divider bg-panel-muted px-4 py-3 text-base text-hero-ink outline-none transition-colors focus:border-[#a85015] dark:focus:border-brand-orange focus:ring-2 focus:ring-[#a85015]/15 dark:focus:ring-brand-orange/25'
-const primaryClass = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl bg-brand-orange px-6 py-3 text-sm font-bold text-white dark:text-on-brand transition-colors hover:bg-brand-orange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange'
+const fieldClass = 'mt-2 block w-full rounded-xl border border-[#7c8798] dark:border-[#718099] bg-panel-muted px-4 py-3 text-base text-hero-ink outline-none transition-colors focus:border-[#a85015] dark:focus:border-brand-orange focus:ring-2 focus:ring-[#a85015]/15 dark:focus:ring-brand-orange/25'
+const primaryClass = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl bg-brand-orange px-6 py-3 text-sm font-bold text-on-brand transition-colors hover:bg-brand-orange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange'
 
 export default function ContactSection() {
   const [step, setStep] = useState(0)
@@ -25,6 +25,7 @@ export default function ContactSection() {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
   const sendingRef = useRef(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const successHeading = useRef<HTMLHeadingElement>(null)
   const previousStep = useRef(step)
   const selectedService = service === 'custom' ? customService.trim() : service
 
@@ -32,6 +33,10 @@ export default function ContactSection() {
     if (previousStep.current !== step) headingRef.current?.focus()
     previousStep.current = step
   }, [step])
+
+  useEffect(() => {
+    if (status === 'sent') successHeading.current?.focus()
+  }, [status])
 
   useEffect(() => {
     if (copyStatus === 'idle') return
@@ -75,7 +80,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 border-t border-[#eee8e0] dark:border-divider bg-[#faf7f2] dark:bg-panel-muted py-14 text-hero-ink sm:py-20" dir="rtl">
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="scroll-mt-24 border-t border-[#eee8e0] dark:border-divider bg-[#faf7f2] dark:bg-panel-muted py-14 text-hero-ink sm:py-20" dir="rtl">
       <div className="mx-auto grid w-[min(100%-2.5rem,68rem)] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div className="lg:pt-5">
           <p className="mb-3 text-sm font-bold text-[#a85015] dark:text-brand-orange">تماس با ما</p>
@@ -107,9 +112,9 @@ export default function ContactSection() {
             ))}
           </ol>
 
-          {status === 'sent' ? <div role="status" className="py-8 text-center">
+          {status === 'sent' ? <div className="py-8 text-center">
             <span aria-hidden="true" className="mx-auto flex size-14 items-center justify-center rounded-full bg-green-50 dark:bg-green-400/15 text-2xl text-green-700 dark:text-green-300">✓</span>
-            <h3 className="mt-5 text-xl font-extrabold">درخواست شما ارسال شد.</h3>
+            <h3 ref={successHeading} tabIndex={-1} className="mt-5 text-xl font-extrabold">درخواست شما ارسال شد.</h3>
             <p className="mt-3 text-sm leading-7 text-hero-muted">ممنون که از ایده‌تان گفتید. از طریق ایمیلی که وارد کردید با شما در ارتباط خواهیم بود.</p>
           </div> : <form onSubmit={submit} aria-busy={status === 'sending'}>
             <fieldset disabled={status === 'sending'} className="min-w-0 disabled:opacity-70">
@@ -136,14 +141,15 @@ export default function ContactSection() {
 
             {step === 1 && <div className="mt-6 space-y-5">
               <p className="rounded-lg bg-[#fff8f0] dark:bg-brand-orange-tint px-3 py-2 text-sm text-[#95420f] dark:text-brand-orange">خدمت انتخابی: {selectedService}</p>
-              <label className="block text-sm font-bold">درباره پروژه <span className="text-[#a85015] dark:text-brand-orange">*</span><textarea value={description} onChange={event => setDescription(event.target.value)} required minLength={10} maxLength={1500} rows={5} className={`${fieldClass} resize-y`} placeholder="چه چیزی می‌خواهید بسازید؟ چه مسئله‌ای باید حل شود؟ (حداقل ۱۰ کاراکتر)" /></label>
+              <label className="block text-sm font-bold">درباره پروژه <span className="text-[#a85015] dark:text-brand-orange">*</span><textarea aria-describedby="project-description-help" dir="auto" value={description} onChange={event => setDescription(event.target.value)} required minLength={10} maxLength={1500} rows={5} className={`${fieldClass} resize-y`} placeholder="چه چیزی می‌خواهید بسازید؟ چه مسئله‌ای باید حل شود؟" /></label>
+              <p id="project-description-help" className="text-xs text-hero-muted">حداقل ۱۰ کاراکتر وارد کنید.</p>
               <label className="block text-sm font-bold">زمان شروع همکاری <span className="font-normal text-hero-muted">(اختیاری)</span><select value={timeline} onChange={event => setTimeline(event.target.value)} className={fieldClass}><option value="">انتخاب کنید</option><option>در اولین فرصت</option><option>تا یک ماه آینده</option><option>یک تا سه ماه آینده</option><option>فعلاً در حال بررسی هستم</option></select></label>
             </div>}
 
             {step === 2 && <div className="mt-6 space-y-5">
-              <label className="block text-sm font-bold">نام و نام خانوادگی <span className="text-[#a85015] dark:text-brand-orange">*</span><input autoComplete="name" value={name} onChange={event => setName(event.target.value)} required pattern=".*\S.*" maxLength={100} className={fieldClass} /></label>
+              <label className="block text-sm font-bold">نام و نام خانوادگی <span className="text-[#a85015] dark:text-brand-orange">*</span><input autoComplete="name" dir="auto" value={name} onChange={event => setName(event.target.value)} required pattern=".*\S.*" maxLength={100} className={fieldClass} /></label>
               <label className="block text-sm font-bold">ایمیل <span className="text-[#a85015] dark:text-brand-orange">*</span><input type="email" autoComplete="email" dir="ltr" value={email} onChange={event => setEmail(event.target.value)} required maxLength={150} className={fieldClass} placeholder="you@example.com" /></label>
-              <label className="block text-sm font-bold">نام شرکت یا کسب‌وکار <span className="font-normal text-hero-muted">(اختیاری)</span><input autoComplete="organization" value={company} onChange={event => setCompany(event.target.value)} maxLength={100} className={fieldClass} /></label>
+              <label className="block text-sm font-bold">نام شرکت یا کسب‌وکار <span className="font-normal text-hero-muted">(اختیاری)</span><input autoComplete="organization" dir="auto" value={company} onChange={event => setCompany(event.target.value)} maxLength={100} className={fieldClass} /></label>
               <p className="rounded-xl bg-[#f7f8fa] dark:bg-panel-muted p-4 text-xs leading-6 text-hero-muted">اطلاعات شما فقط برای بررسی درخواست و ارتباط درباره پروژه استفاده می‌شود.</p>
             </div>}
 

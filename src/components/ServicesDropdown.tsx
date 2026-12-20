@@ -61,7 +61,16 @@ export default function ServicesDropdown({ onNavigate }: { onNavigate: () => voi
       onPointerLeave={(event) => {
         if (event.pointerType !== 'mouse') return
         cancelClose()
-        closeTimer.current = setTimeout(() => setOpen(false), 180)
+        closeTimer.current = setTimeout(() => {
+          if (!containerRef.current?.contains(document.activeElement)) setOpen(false)
+        }, 180)
+      }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          event.stopPropagation()
+          setOpen(false)
+          buttonRef.current?.focus()
+        }
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
@@ -79,31 +88,29 @@ export default function ServicesDropdown({ onNavigate }: { onNavigate: () => voi
             setOpen((value) => !value)
           }
         }}
-        className={`flex cursor-pointer items-center gap-2 whitespace-nowrap hover:text-brand-orange ${open ? 'text-brand-orange' : ''}`}
+        className={`flex cursor-pointer items-center gap-2 whitespace-nowrap hover:text-brand-accent ${open ? 'text-brand-accent' : ''}`}
       >
         خدمات
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`size-4 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open && (
-        <div id="services-dropdown" className="mt-3 grid gap-2 rounded-2xl border border-[#e6e3ef] dark:border-divider bg-panel p-3 md:absolute md:inset-x-5 md:top-full md:mt-2 md:grid-cols-2 md:gap-4 md:rounded-[28px] md:p-7 md:shadow-[0_20px_50px_#09152d20] lg:grid-cols-4 lg:p-9">
-          {services.map((service) => (
-            <Link
-              key={service.title}
-              to={serviceLocation(service.key)}
-              onClick={() => { setOpen(false); onNavigate() }}
-              className="rounded-2xl p-3 transition-colors hover:bg-orange-50/60 dark:hover:bg-brand-orange-tint focus-visible:outline-2 focus-visible:outline-brand-orange motion-reduce:transition-none"
-            >
-              <span className={`mb-3 flex size-12 items-center justify-center rounded-2xl ${service.color}`}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-6"><path d={service.path} /></svg>
-              </span>
-              <span className="block text-base font-bold text-[#c65b00] dark:text-brand-orange">{service.title}</span>
-              <span className="mt-1.5 block text-sm leading-6 font-normal text-[#41536e] dark:text-hero-muted">{service.description}</span>
-            </Link>
-          ))}
-        </div>
-      )}
+      <div id="services-dropdown" hidden={!open} className="mt-3 grid gap-2 rounded-2xl border border-[#e6e3ef] dark:border-divider bg-panel p-3 md:absolute md:inset-x-5 md:top-full md:mt-2 md:grid-cols-2 md:gap-4 md:rounded-[28px] md:p-7 md:shadow-[0_20px_50px_#09152d20] lg:grid-cols-4 lg:p-9">
+        {open && services.map((service) => (
+          <Link
+            key={service.title}
+            to={serviceLocation(service.key)}
+            onClick={() => { setOpen(false); onNavigate() }}
+            className="rounded-2xl p-3 transition-colors hover:bg-orange-50/60 dark:hover:bg-brand-orange-tint focus-visible:outline-2 focus-visible:outline-brand-orange motion-reduce:transition-none"
+          >
+            <span className={`mb-3 flex size-12 items-center justify-center rounded-2xl ${service.color}`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-6"><path d={service.path} /></svg>
+            </span>
+            <span className="block text-base font-bold text-brand-accent dark:text-brand-orange">{service.title}</span>
+            <span className="mt-1.5 block text-sm leading-6 font-normal text-[#41536e] dark:text-hero-muted">{service.description}</span>
+          </Link>
+        ))}
+      </div>
     </div>
   )
 }

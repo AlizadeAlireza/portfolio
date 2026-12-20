@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { MotionPaused } from "../../../app/layout/MotionPreference";
 import { Link } from "react-router";
 import { developers } from "../../about/data/team";
 import HeroCodeEditor from "./HeroCodeEditor";
@@ -48,14 +49,28 @@ function HeroIcon({ name }: { name: keyof typeof iconPaths }) {
 }
 
 function HeroArtwork() {
+  const paused = useContext(MotionPaused);
   const [developerIndex, setDeveloperIndex] = useState(0);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setDeveloperIndex((index) => (index + 1) % developers.length);
-    }, 3500);
-    return () => window.clearInterval(timer);
-  }, []);
+    if (paused) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    const update = () => {
+      window.clearInterval(timer);
+      if (!motion.matches) {
+        timer = window.setInterval(() => {
+          setDeveloperIndex((index) => (index + 1) % developers.length);
+        }, 3500);
+      }
+    };
+    update();
+    motion.addEventListener("change", update);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", update);
+    };
+  }, [paused]);
 
   const developer = developers[developerIndex];
 
@@ -101,6 +116,9 @@ function HeroArtwork() {
             key={developer.name}
             src={developer.image}
             alt=""
+            width={developer.width}
+            height={developer.height}
+            decoding="async"
             className="aspect-square w-[7.75cqw] flex-none rounded-full object-cover transition-opacity duration-500"
           />
           <div>
@@ -112,7 +130,7 @@ function HeroArtwork() {
             </p>
           </div>
         </div>
-        <p className="mt-[2.5cqw] rounded-[1.95cqw] bg-brand-orange-tint p-[1.2cqw] text-center text-[2.65cqw] font-bold text-brand-orange">
+        <p className="mt-[2.5cqw] rounded-[1.95cqw] bg-brand-orange-tint p-[1.2cqw] text-center text-[2.65cqw] font-bold text-brand-accent">
           همکاری با ما
         </p>
       </div>
@@ -181,7 +199,7 @@ export default function HomeHero() {
     >
       <div className="mx-auto grid w-[min(100%-2.5rem,90rem)] items-center gap-8 pt-8 pb-6 lg:w-[min(100%-5rem,90rem)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)] lg:gap-[clamp(2.5rem,6vw,8rem)] lg:pb-14 min-[90rem]:ps-8">
         <div className="w-full max-w-[37.5rem] justify-self-center lg:justify-self-start">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-orange-tint px-[0.85rem] py-[0.45rem] text-[length:clamp(0.81rem,2.7vw,1.0625rem)] font-bold text-brand-orange after:aspect-square after:w-2.5 after:flex-none after:rounded-full after:bg-brand-orange lg:mb-[1.125rem] lg:px-[1.2rem]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-orange-tint px-[0.85rem] py-[0.45rem] text-[length:clamp(0.81rem,2.7vw,1.0625rem)] font-bold text-brand-accent after:aspect-square after:w-2.5 after:flex-none after:rounded-full after:bg-brand-orange lg:mb-[1.125rem] lg:px-[1.2rem]">
             راهکارهای نوین برای رشد کسب‌وکار شما
           </p>
           <h1
@@ -190,7 +208,7 @@ export default function HomeHero() {
           >
             <span className="block">با نوآوری </span>
             <span className="block">آینده ای متفاوت</span>
-            <span className="flex items-baseline gap-[0.15em]">
+            <span className="flex min-h-[1.28em] items-baseline gap-[0.15em]">
               <span
                 aria-hidden="true"
                 className="font-[family-name:monospace] text-[0.9em] text-brand-orange"
@@ -206,14 +224,14 @@ export default function HomeHero() {
               </span>
             </span>
           </h1>
-          <p className="mb-[1.35rem] text-[length:clamp(1rem,2.5vw,1.25rem)] leading-[1.65] text-hero-muted lg:mb-7 lg:text-[length:clamp(1.125rem,1.25vw,1.4375rem)] lg:leading-[1.45]">
+          <p className="mb-[1.35rem] text-[length:clamp(1rem,2.5vw,1.25rem)] leading-[1.65] text-hero-muted max-[22rem]:min-h-[5lh] min-[22rem]:max-[27rem]:min-h-[4lh] lg:mb-7 lg:text-[length:clamp(1.125rem,1.25vw,1.4375rem)] lg:leading-[1.45]">
             ما راهکارهای نرم‌افزاری مقیاس‌پذیر و با کارایی بالا ارائه می‌دهیم که
             برای نسل بعدی کسب‌وکارهای جهانی طراحی شده‌اند. از{" "}
             <bdi lang="en">MVP</bdi> تا مقیاس بزرگ، در کنار رشد شما هستیم.
           </p>
           <div className="flex flex-wrap gap-2.5 [@media(width<=22rem)]:grid lg:gap-[clamp(0.7rem,1.25vw,1.5rem)]">
             <a
-              className={`${actionClass} border-transparent bg-brand-orange text-white dark:text-on-brand shadow-[0_10px_28px_#ff9a3c70] hover:shadow-[0_14px_36px_#ff9a3c85]`}
+              className={`${actionClass} border-transparent bg-brand-orange text-on-brand shadow-[0_10px_28px_#ff9a3c70] hover:shadow-[0_14px_36px_#ff9a3c85]`}
               href="#contact"
             >
               <HeroIcon name="rocket" />

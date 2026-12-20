@@ -7,7 +7,7 @@ export default function WebDevelopmentQuestions({ content }: { content: ServiceC
     <section aria-labelledby="web-questions-title" dir="rtl" className="bg-panel px-6 py-12 text-hero-ink sm:px-9 sm:py-16">
       <div className="text-center">
         <p className="text-xs font-bold text-[#b65300] dark:text-brand-orange">{content.faqEyebrow}</p>
-        <h2 id="web-questions-title" className="mt-4 text-3xl leading-relaxed font-black sm:text-4xl">{content.faqTitle}</h2>
+        <h3 id="web-questions-title" className="mt-4 text-3xl leading-relaxed font-black sm:text-4xl">{content.faqTitle}</h3>
         <div aria-hidden="true" className="mx-auto mt-5 h-1 w-18 rounded-full bg-[#ff8000]" />
       </div>
 
