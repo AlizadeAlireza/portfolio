@@ -1,19 +1,27 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import Logo from './Logo'
+import MotionToggle from './MotionToggle'
 import ServicesDropdown from './ServicesDropdown'
 import ThemeToggle from './ThemeToggle'
 
 const navigationLink =
   'whitespace-nowrap decoration-brand-orange decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline'
 
-export default function Header() {
+export default function Header({ motionPaused, onMotionToggle }: { motionPaused: boolean; onMotionToggle: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <header
-      className="sticky top-0 z-20 mx-auto flex min-h-[68px] w-full max-w-[1440px] items-center gap-2.5 rounded-2xl border-b border-[#303030]/5 dark:border-divider bg-canvas/85 px-3 py-1.5 text-[#303030] dark:text-hero-ink backdrop-blur-md sm:gap-6 sm:px-5 lg:min-h-[76px] lg:gap-[42px] lg:px-[26px]"
+      className="sticky top-0 z-20 mx-auto flex min-h-[68px] w-full max-w-[1440px] items-center gap-1.5 rounded-2xl border-b border-[#303030]/5 dark:border-divider bg-canvas/85 px-2 py-1.5 sm:px-5 text-[#303030] dark:text-hero-ink backdrop-blur-md sm:gap-6 lg:min-h-[76px] lg:gap-[42px] lg:px-[26px]"
+      onKeyDown={event => {
+        if (event.key === 'Escape' && menuOpen) {
+          closeMenu()
+          menuButton.current?.focus()
+        }
+      }}
       dir="rtl"
     >
       <Link to="/" aria-label="کدکلید — صفحه اصلی" className="shrink-0" onClick={closeMenu}>
@@ -21,6 +29,8 @@ export default function Header() {
       </Link>
       <button
         type="button"
+        ref={menuButton}
+        id="mobile-menu-trigger"
         className="flex size-9 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 md:hidden"
         aria-label={menuOpen ? 'بستن فهرست' : 'باز کردن فهرست'}
         aria-expanded={menuOpen}
@@ -41,11 +51,12 @@ export default function Header() {
         <Link to="/#courses" className={navigationLink} onClick={closeMenu}>دوره‌ها</Link>
         <NavLink to="/about" className={navigationLink} onClick={closeMenu}>درباره ما</NavLink>
       </nav>
-      <div className="ms-auto flex items-center gap-2 sm:gap-3">
+      <div className="ms-auto flex items-center gap-1 sm:gap-3">
+        <MotionToggle paused={motionPaused} onToggle={onMotionToggle} />
         <ThemeToggle />
         <Link
           to="/#contact"
-          className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-brand-orange bg-transparent px-2.5 py-1 text-[13px] font-bold whitespace-nowrap text-brand-orange transition-colors duration-200 hover:bg-brand-orange hover:text-white motion-reduce:transition-none sm:gap-1.5 sm:px-3 sm:text-sm lg:px-4 lg:text-[15px] dark:hover:text-on-brand"
+          className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-brand-orange bg-transparent px-2.5 py-1 text-[13px] font-bold whitespace-nowrap text-brand-accent transition-colors duration-200 hover:bg-brand-orange hover:text-on-brand motion-reduce:transition-none sm:gap-1.5 sm:px-3 sm:text-sm lg:px-4 lg:text-[15px] dark:hover:text-on-brand"
           onClick={closeMenu}
         >
           تماس با ما

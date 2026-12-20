@@ -1,6 +1,7 @@
 import { getServiceContent, serviceContents, type ServiceContent } from "../data/serviceContent";
 import { useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import MotionToggle from "../../../components/MotionToggle";
 import WebBuildProcess from "./WebBuildProcess";
 import WebDevelopmentQuestions from "./WebDevelopmentQuestions";
 
@@ -53,7 +54,7 @@ function DevelopmentArtwork({ content }: { content: ServiceContent }) {
             <span className="size-2 rounded-full bg-amber-400" />
             <span className="size-2 rounded-full bg-emerald-400" />
           </div>
-          <span className="text-[9px] font-bold text-[#e86e00] dark:text-brand-orange">
+          <span className="text-[9px] font-bold text-brand-accent dark:text-brand-orange">
             {content.artwork.title}
           </span>
         </div>
@@ -124,7 +125,7 @@ function DevelopmentArtwork({ content }: { content: ServiceContent }) {
   );
 }
 
-export default function WebDevelopmentModal() {
+export default function WebDevelopmentModal({ motionPaused, onMotionToggle }: { motionPaused: boolean; onMotionToggle: () => void }) {
   const location = useLocation();
   const navigate = useNavigate();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -164,12 +165,13 @@ export default function WebDevelopmentModal() {
     return () => {
       dialog?.close();
       document.body.style.overflow = previousOverflow;
-      if (previousFocus?.isConnected && previousFocus !== document.body)
+      if (previousFocus?.isConnected && previousFocus !== document.body && previousFocus.getClientRects().length)
         previousFocus.focus({ preventScroll: true });
-      else
-        document
-          .getElementById("services-trigger")
-          ?.focus({ preventScroll: true });
+      else {
+        const serviceTrigger = document.getElementById("services-trigger");
+        const fallback = serviceTrigger?.getClientRects().length ? serviceTrigger : document.getElementById("mobile-menu-trigger");
+        fallback?.focus({ preventScroll: true });
+      }
     };
   }, [isOpen]);
 
@@ -180,13 +182,6 @@ export default function WebDevelopmentModal() {
       onCancel={(event) => {
         event.preventDefault();
         dismiss();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          event.stopPropagation();
-          dismiss();
-        }
       }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -218,9 +213,10 @@ export default function WebDevelopmentModal() {
           <span aria-hidden="true">/</span>
           <span aria-current="page">{serviceTitle}</span>
         </nav>
+        <div className="flex items-center gap-2">
+        <MotionToggle paused={motionPaused} onToggle={onMotionToggle} />
         <button
           type="button"
-          autoFocus
           onClick={dismiss}
           data-close-web-development
           aria-label={`بستن پنجره ${serviceTitle}`}
@@ -237,20 +233,21 @@ export default function WebDevelopmentModal() {
             <path d="m6 6 12 12M6 18 18 6" />
           </svg>
         </button>
+        </div>
       </div>
       <section className="grid items-start gap-8 px-6 py-9 sm:px-9 sm:py-12 xl:grid-cols-[1.1fr_1fr] xl:gap-6 min-[1600px]:px-12">
         <div>
           <p className="inline-block rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-[#b65300] dark:border-orange-400/30 dark:bg-orange-400/10 dark:text-brand-orange">
             {content.eyebrow}
           </p>
-          <h1
+          <h2
             id="web-development-title"
             className="mt-6 text-[clamp(2rem,2.7vw,3.8rem)] leading-[1.5] font-black"
           >
             {content.headingLines.map((line, index) => (
-              <span key={line} className={index === 0 ? "block" : "block text-[#ff8000] dark:text-brand-orange"}>{line}</span>
+              <span key={line} className={index === 0 ? "block" : "block text-brand-accent"}>{line}</span>
             ))}
-          </h1>
+          </h2>
           <p className="mt-6 text-sm leading-[1.8] text-hero-muted min-[1600px]:text-base">
             {content.description}
           </p>

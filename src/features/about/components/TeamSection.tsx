@@ -20,8 +20,8 @@ export default function TeamSection() {
     <section aria-labelledby="team-title" className="mx-auto max-w-[1240px] px-5 pb-14 sm:px-8 sm:pb-20">
       <div className="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-2 lg:items-end lg:gap-16">
         <div>
-          <p className="text-sm font-bold text-[#bc600e] dark:text-brand-orange">آدم‌های پشت کدکلید</p>
-          <h2 id="team-title" className="mt-3 scroll-mt-24 text-3xl leading-relaxed font-black text-[#101828] dark:text-hero-ink sm:text-4xl">چهار نگاه،<br />یک هدف مشترک: ساختن.</h2>
+          <p className="text-sm font-bold text-brand-accent dark:text-brand-orange">آدم‌های پشت کدکلید</p>
+          <h2 id="team-title" tabIndex={-1} className="mt-3 scroll-mt-24 text-3xl leading-relaxed font-black text-[#101828] dark:text-hero-ink sm:text-4xl">چهار نگاه،<br />یک هدف مشترک: ساختن.</h2>
         </div>
         <p className="max-w-xl text-base leading-8 text-[#596579] dark:text-hero-muted">با تیمی آشنا شوید که طراحی، مهندسی و حل مسئله را کنار هم قرار می‌دهد تا ایده شما به محصول تبدیل شود.</p>
       </div>
@@ -30,12 +30,12 @@ export default function TeamSection() {
           <article key={developer.name} aria-labelledby={`developer-${index}`} className="flex h-full min-w-0 flex-col items-center gap-5 rounded-2xl border border-[#e3e8f0] dark:border-divider bg-panel px-5 py-7 shadow-[0_4px_16px_#10182808]">
             <div className="flex flex-col items-center gap-4">
               <div className="size-28 overflow-hidden rounded-full border-4 border-white dark:border-divider bg-panel ring-2 ring-orange-200/80 dark:ring-brand-orange/40 shadow-[0_10px_24px_-12px_#10182840] xl:size-32">
-                <img src={developer.image} alt={`تصویر ${developer.name}`} loading="lazy" width={176} height={176} className="h-full w-full object-cover object-top" />
+                <img src={developer.image} alt={`تصویر ${developer.name}`} loading="lazy" width={developer.width} height={developer.height} decoding="async" className="h-full w-full object-cover object-top" />
               </div>
             </div>
             <div className="flex min-w-0 flex-1 flex-col items-center text-center">
               <h3 id={`developer-${index}`} className="text-lg leading-7 font-black text-[#101828] dark:text-hero-ink xl:text-xl">{developer.name}</h3>
-              <p className="mt-2 text-xs font-bold text-[#bc600e] dark:text-brand-orange">{developer.role}</p>
+              <p className="mt-2 text-xs font-bold text-brand-accent dark:text-brand-orange">{developer.role}</p>
               <p className="mt-3 mb-5 text-[13px] leading-6 text-[#596579] dark:text-hero-muted">{developer.description}</p>
               <div className="mt-auto flex justify-center gap-2">
                 <SocialLink platform="LinkedIn" href={developer.linkedin} name={developer.name} />

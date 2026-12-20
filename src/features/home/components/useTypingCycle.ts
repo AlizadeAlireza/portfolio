@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+
+import { MotionPaused } from "../../../app/layout/MotionPreference";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const readingInterval = 2300;
 
 export default function useTypingCycle(lengths: readonly number[], typingInterval = 28) {
+  const paused = useContext(MotionPaused);
   const [frame, setFrame] = useState(() => ({
     index: 0,
-    visible: window.matchMedia(motionQuery).matches ? lengths[0] : 0,
+    visible: lengths[0],
   }));
 
   useEffect(() => {
@@ -32,10 +35,10 @@ export default function useTypingCycle(lengths: readonly number[], typingInterva
     function restart() {
       window.clearTimeout(timeout);
       index = 0;
-      visible = motion.matches ? lengths[0] : 0;
+      visible = lengths[0];
       setFrame({ index, visible });
-      if (!motion.matches) {
-        timeout = window.setTimeout(nextCharacter, typingInterval);
+      if (!motion.matches && !paused) {
+        timeout = window.setTimeout(nextCharacter, readingInterval);
       }
     }
 
@@ -46,7 +49,7 @@ export default function useTypingCycle(lengths: readonly number[], typingInterva
       window.clearTimeout(timeout);
       motion.removeEventListener("change", restart);
     };
-  }, [lengths, typingInterval]);
+  }, [lengths, paused, typingInterval]);
 
   return frame;
 }

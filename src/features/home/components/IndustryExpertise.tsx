@@ -83,7 +83,7 @@ function IndustryArtwork() {
         <div className="py-3 text-[clamp(0.625rem,3vw,0.75rem)] leading-[1.7] min-[24rem]:py-4">
           {codeLines.map((line, index) => (
             <div key={index} className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline">
-              <span className="border-r border-[#e9edf3] dark:border-divider pr-2 text-right text-[#738198] dark:text-hero-muted">
+              <span className="border-r border-[#e9edf3] dark:border-divider pr-2 text-right text-[#526581] dark:text-hero-muted">
                 {index + 1}
               </span>
               <code className="min-w-0 px-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
@@ -107,8 +107,10 @@ function IndustryArtwork() {
 export default function IndustryExpertise() {
   return (
     <section
+      id="services"
+      tabIndex={-1}
       aria-labelledby="industry-expertise-title"
-      className="bg-[#faf9f7] dark:bg-panel-muted bg-[radial-gradient(ellipse_at_22%_76%,var(--color-brand-orange-tint),transparent_42%)] py-12 text-hero-ink sm:py-16 lg:py-[4.5rem]"
+      className="scroll-mt-24 bg-[#faf9f7] dark:bg-panel-muted bg-[radial-gradient(ellipse_at_22%_76%,var(--color-brand-orange-tint),transparent_42%)] py-12 text-hero-ink sm:py-16 lg:py-[4.5rem]"
     >
       <div className="mx-auto w-[min(100%-2.5rem,68rem)]">
         <div className="mx-auto max-w-xl text-center">
@@ -134,7 +136,7 @@ export default function IndustryExpertise() {
                 className="group/industry flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#e1e5eb] dark:border-divider py-6 last:border-transparent hover:border-brand-orange focus-visible:border-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a85015] dark:focus-visible:outline-brand-orange motion-safe:transition-colors sm:py-8"
               >
                 <div className="min-w-0 flex-[1_1_13rem]">
-                  <h3 className="text-xl leading-tight font-extrabold text-[#132c57] dark:text-hero-ink group-hover/industry:text-brand-orange group-focus-visible/industry:text-brand-orange motion-safe:transition-colors sm:text-[clamp(1.375rem,2.3vw,1.875rem)]">
+                  <h3 className="text-xl leading-tight font-extrabold text-[#132c57] dark:text-hero-ink group-hover/industry:text-brand-accent group-focus-visible/industry:text-brand-accent motion-safe:transition-colors sm:text-[clamp(1.375rem,2.3vw,1.875rem)]">
                     {title}
                     <span
                       aria-hidden="true"

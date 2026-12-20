@@ -1,6 +1,8 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { access, readFile } from 'node:fs/promises'
+import { relative, resolve } from 'node:path'
 
 function contactApi(): Plugin {
   return {
@@ -41,7 +43,52 @@ function contactApi(): Plugin {
   }
 }
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss(), contactApi()],
+function previewNotFound(): Plugin {
+  return {
+    name: 'preview-static-404',
+    configurePreviewServer(server) {
+      return () => {
+        server.middlewares.use(async (req, res, next) => {
+          if (!['GET', 'HEAD'].includes(req.method ?? '') || !req.headers.accept?.includes('text/html')) {
+            return next()
+          }
+          const output = resolve(server.config.root, server.config.build.outDir)
+          const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
+          const candidate = resolve(output, `.${pathname}`)
+          try {
+            if (!relative(output, candidate).startsWith('..') && pathname.endsWith('.html')) {
+              const exists = await access(candidate).then(() => true, () => false)
+              if (exists) return next()
+            }
+            const html = await readFile(resolve(output, '404.html'))
+            res.statusCode = 404
+            res.setHeader('Content-Type', 'text/html; charset=utf-8')
+            res.end(req.method === 'HEAD' ? undefined : html)
+          } catch {
+            next()
+          }
+        })
+      }
+    },
+  }
+}
+
+export default defineConfig(({ mode, command, isPreview }) => {
+  const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
+  const configuredOrigin = env.SITE_ORIGIN?.trim() ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+  const url = configuredOrigin ? new URL(configuredOrigin) : undefined
+  if (url && (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash)) {
+    throw new Error('SITE_ORIGIN must be an HTTPS origin without credentials, a path, query, or fragment.')
+  }
+
+  return {
+    appType: command === 'build' || isPreview ? 'mpa' : 'spa',
+    build: { assetsInlineLimit: 0 },
+    define: {
+      __SITE_ORIGIN__: JSON.stringify(url?.origin ?? ''),
+      __SITE_INDEXABLE__: JSON.stringify(Boolean(url) && command === 'build' && (!env.VERCEL_ENV || env.VERCEL_ENV === 'production')),
+    },
+    plugins: [react(), tailwindcss(), contactApi(), previewNotFound()],
+  }
 })

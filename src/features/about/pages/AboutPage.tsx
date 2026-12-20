@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import teamHero from '../../../assets/team-hero-v2.webp'
+import teamHeroSmall from '../../../assets/team-hero-v2-800.webp'
 import HeroTechWaves from '../../home/components/HeroTechWaves'
 import TeamSection from '../components/TeamSection'
 
@@ -14,10 +15,6 @@ export default function AboutPage() {
     <div>
       <section aria-labelledby="about-title" className="mx-auto w-full max-w-[1440px] px-3 pt-5 sm:px-5 sm:pt-8">
         <div className="relative isolate overflow-hidden rounded-[28px] bg-[#020819] text-white sm:rounded-[36px]">
-          <div className="absolute inset-0 -z-10 hidden [container-type:size] lg:block" aria-hidden="true">
-            <img src={teamHero} alt="" width={1816} height={866} className="absolute inset-0 h-full w-full object-cover" />
-            <HeroTechWaves />
-          </div>
           <div className="relative px-6 pt-10 sm:px-10 sm:pt-14 lg:flex lg:min-h-[590px] lg:items-center lg:px-14 lg:py-16 xl:min-h-[650px] xl:px-20">
             <div className="max-w-xl lg:w-[43%]">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-orange-200"><span className="size-1.5 rounded-full bg-brand-orange" />درباره کدکلید</span>
@@ -29,9 +26,12 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-          <div className="relative mt-5 aspect-[1050/866] overflow-hidden lg:hidden">
-            <img src={teamHero} alt="سه عضو تیم کدکلید در حال همکاری روی یک محصول نرم‌افزاری" width={1816} height={866} className="absolute inset-0 h-full w-full object-cover object-left" />
-            <HeroTechWaves className="pointer-events-none absolute top-0 left-0 aspect-[1816/866] h-full w-auto max-w-none" />
+          <div className="relative mt-5 aspect-[1050/866] overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto lg:[container-type:size]">
+            <img src={teamHero} srcSet={`${teamHeroSmall} 800w, ${teamHero} 1600w`}
+              sizes="(min-width: 1440px) 1400px, (min-width: 1024px) calc(100vw - 40px), calc(173vw - 42px)"
+              alt="سه عضو تیم کدکلید در حال همکاری روی یک محصول نرم‌افزاری"
+              width={1600} height={763} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-left lg:object-center" />
+            <HeroTechWaves className="pointer-events-none absolute top-0 left-0 aspect-[1816/866] h-full w-auto max-w-none lg:top-1/2 lg:left-1/2 lg:aspect-auto lg:h-auto lg:w-[max(100cqw,calc(100cqh*1816/866))] lg:-translate-x-1/2 lg:-translate-y-1/2" />
           </div>
           <span className="sr-only lg:not-sr-only lg:absolute lg:bottom-6 lg:left-8 lg:text-xs lg:text-slate-400">تیم کدکلید؛ طراحی، توسعه و حل مسئله در کنار هم</span>
         </div>
@@ -39,11 +39,11 @@ export default function AboutPage() {
 
       <section aria-labelledby="approach-title" className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
-          <div><p className="text-sm font-bold text-[#bc600e] dark:text-brand-orange">نگاه ما به ساخت محصول</p><h2 id="approach-title" className="mt-3 text-3xl leading-relaxed font-black text-[#101828] dark:text-hero-ink sm:text-4xl">از ایده شما،<br />تا تجربه‌ای که کار می‌کند.</h2></div>
+          <div><p className="text-sm font-bold text-brand-accent dark:text-brand-orange">نگاه ما به ساخت محصول</p><h2 id="approach-title" tabIndex={-1} className="mt-3 scroll-mt-24 text-3xl leading-relaxed font-black text-[#101828] dark:text-hero-ink sm:text-4xl">از ایده شما،<br />تا تجربه‌ای که کار می‌کند.</h2></div>
           <p className="self-center text-base leading-9 text-[#596579] dark:text-hero-muted">برای ما، ساخت نرم‌افزار با فهمیدن شروع می‌شود: چه مسئله‌ای باید حل شود و چه چیزی برای کاربر ارزش دارد؟ با ترکیب طراحی، توسعه وب، هوش مصنوعی و فناوری‌های نو، راه‌حلی متناسب با نیاز محصول می‌سازیم و آن را قدم‌به‌قدم بهتر می‌کنیم.</p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3 sm:mt-12">
-          {values.map(value => <article key={value.number} className="rounded-3xl border border-[#e5e8ef] dark:border-divider bg-panel-muted p-6 sm:p-7"><span className="flex size-11 items-center justify-center rounded-xl bg-orange-100/70 dark:bg-brand-orange-tint text-lg font-bold text-[#bc600e] dark:text-brand-orange">{value.number}</span><h3 className="mt-5 text-lg font-bold text-[#101828] dark:text-hero-ink">{value.title}</h3><p className="mt-3 text-sm leading-7 text-[#596579] dark:text-hero-muted">{value.description}</p></article>)}
+          {values.map(value => <article key={value.number} className="rounded-3xl border border-[#e5e8ef] dark:border-divider bg-panel-muted p-6 sm:p-7"><span className="flex size-11 items-center justify-center rounded-xl bg-orange-100/70 dark:bg-brand-orange-tint text-lg font-bold text-brand-accent dark:text-brand-orange">{value.number}</span><h3 className="mt-5 text-lg font-bold text-[#101828] dark:text-hero-ink">{value.title}</h3><p className="mt-3 text-sm leading-7 text-[#596579] dark:text-hero-muted">{value.description}</p></article>)}
         </div>
       </section>
 
