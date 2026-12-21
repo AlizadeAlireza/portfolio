@@ -75,10 +75,9 @@ function previewNotFound(): Plugin {
 
 export default defineConfig(({ mode, command, isPreview }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
-  const configuredOrigin = env.SITE_ORIGIN?.trim() ||
-    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
-  const url = configuredOrigin ? new URL(configuredOrigin) : undefined
-  if (url && (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash)) {
+  const configuredOrigin = env.SITE_ORIGIN?.trim() || 'https://www.codekilid.com'
+  const url = new URL(configuredOrigin)
+  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
     throw new Error('SITE_ORIGIN must be an HTTPS origin without credentials, a path, query, or fragment.')
   }
 
@@ -86,8 +85,8 @@ export default defineConfig(({ mode, command, isPreview }) => {
     appType: command === 'build' || isPreview ? 'mpa' : 'spa',
     build: { assetsInlineLimit: 0 },
     define: {
-      __SITE_ORIGIN__: JSON.stringify(url?.origin ?? ''),
-      __SITE_INDEXABLE__: JSON.stringify(Boolean(url) && command === 'build' && (!env.VERCEL_ENV || env.VERCEL_ENV === 'production')),
+      __SITE_ORIGIN__: JSON.stringify(url.origin),
+      __SITE_INDEXABLE__: JSON.stringify(command === 'build' && (!env.VERCEL_ENV || env.VERCEL_ENV === 'production')),
     },
     plugins: [react(), tailwindcss(), contactApi(), previewNotFound()],
   }

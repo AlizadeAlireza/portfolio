@@ -1,5 +1,3 @@
-import teamImage from '../../assets/team-hero-v2.webp'
-import projectImage from '../../assets/kayar1.webp'
 import type { StructuredData } from './structuredData'
 import { buildStructuredData } from './structuredData'
 
@@ -8,43 +6,44 @@ declare const __SITE_INDEXABLE__: boolean
 
 export const site = {
   name: 'کدکلید',
+  alternateName: ['CodeKilid', 'کدکیلید', 'کد کیلید'],
   origin: __SITE_ORIGIN__,
   indexable: __SITE_INDEXABLE__,
-  language: 'fa',
+  language: 'fa-IR',
   locale: 'fa_IR',
 }
 
 export type PageMetadata = {
   title: string
   description: string
-  image?: { src: string; alt: string; width: number; height: number }
+  image?: { src: string; alt: string; width: number; height: number; type?: string }
   pageType?: 'AboutPage' | 'CollectionPage'
   robots?: 'noindex,follow'
 }
 
-const teamPreview = {
-  src: teamImage,
-  alt: 'تیم طراحی و توسعه کدکلید',
-  width: 1600,
-  height: 763,
+const brandPreview = {
+  src: '/og-image.png',
+  alt: 'کدکلید (CodeKilid)؛ طراحی سایت و توسعه نرم‌افزار',
+  width: 1200,
+  height: 630,
+  type: 'image/png',
 }
 
 export const homeMetadata = {
-  title: 'کدکلید | طراحی و توسعه نرم‌افزار',
-  description: 'کدکلید در طراحی تجربه کاربری، توسعه وب، یکپارچه‌سازی هوش مصنوعی و راهکارهای وب ۳ به شما کمک می‌کند تا ایده‌تان را به محصول دیجیتال تبدیل کنید.',
+  title: 'کدکلید | CodeKilid | طراحی سایت و توسعه نرم‌افزار',
+  description: 'کدکلید (CodeKilid)؛ طراحی سایت، توسعه اپلیکیشن و محصولات نرم‌افزاری با تخصص در تجربه کاربری، هوش مصنوعی و بلاکچین. از ایده تا محصول همراه شما هستیم.',
 } satisfies PageMetadata
 
 export const aboutMetadata = {
-  title: 'درباره کدکلید | تیم طراحی و توسعه نرم‌افزار',
+  title: 'درباره تیم کدکلید | CodeKilid',
   description: 'با اعضای تیم کدکلید و رویکرد ما به شناخت مسئله، طراحی تجربه کاربری و توسعه محصولات دیجیتال آشنا شوید.',
   pageType: 'AboutPage',
 } satisfies PageMetadata
 
 export const projectsMetadata = {
-  title: 'نمونه‌کارهای کدکلید | پروژه‌ها و طرح‌های نرم‌افزاری',
+  title: 'نمونه‌کارها و پروژه‌های کدکلید | CodeKilid',
   description: 'پلتفرم ورزشی کایار، سابقه همکاری در KIP Protocol، سامانه املاک و پیش‌نمایش طرح‌های نرم‌افزاری کدکلید را بررسی کنید.',
   pageType: 'CollectionPage',
-  image: { src: projectImage, alt: 'نمای رابط کاربری پلتفرم ورزشی کایار', width: 1280, height: 1169 },
 } satisfies PageMetadata
 
 export const notFoundMetadata = {
@@ -60,10 +59,11 @@ type HeadTag =
   | { tag: 'script'; data: StructuredData }
 
 export function headTags(path: string | undefined, metadata: PageMetadata): HeadTag[] {
-  const robots = path && site.indexable ? 'index,follow' : 'noindex,follow'
+  const robots = path && site.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'
   const tags: HeadTag[] = [
     { tag: 'title', text: metadata.title },
     { tag: 'meta', attrs: { name: 'description', content: metadata.description } },
+    { tag: 'meta', attrs: { name: 'author', content: 'CodeKilid' } },
     { tag: 'meta', attrs: { name: 'robots', content: metadata.robots ?? robots } },
   ]
 
@@ -82,11 +82,12 @@ export function headTags(path: string | undefined, metadata: PageMetadata): Head
   if (!site.origin) return tags
 
   const canonical = new URL(path, site.origin).href
-  const image = metadata.image ?? teamPreview
+  const image = metadata.image ?? brandPreview
   const imageUrl = new URL(image.src, site.origin).href
   tags.push({ tag: 'link', attrs: { rel: 'canonical', href: canonical } })
   openGraph('url', canonical)
   openGraph('image', imageUrl)
+  if (image.type) openGraph('image:type', image.type)
   openGraph('image:alt', image.alt)
   openGraph('image:width', String(image.width))
   openGraph('image:height', String(image.height))

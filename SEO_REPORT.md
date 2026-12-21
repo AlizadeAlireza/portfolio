@@ -97,7 +97,7 @@ The HTML grows because it carries visible content, from 1.6 kB for the baseline 
 
 ## 9. Manual configuration
 
-Confirm the canonical origin in the Vercel project's production domains. Set `SITE_ORIGIN` to the chosen HTTPS origin with no trailing slash when several production domains exist or when using a different host. If unset, the SEO build uses `VERCEL_PROJECT_PRODUCTION_URL` where available. Builds without either value omit the sitemap and absolute canonical/social URLs, and mark pages `noindex`. Vercel previews use `noindex` even if they can resolve the production canonical. [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_project_production_url)
+The canonical origin defaults to `https://www.codekilid.com`, following the domain supplied for this site. Set `SITE_ORIGIN` to override it when using a different production domain. Production builds generate the sitemap and absolute canonical/social URLs without additional environment variables; a Vercel deployment hostname never replaces the brand domain automatically. Vercel previews and development builds use `noindex` while retaining the production canonical.
 
 For another static host, publish only `dist/`. Map extensionless URLs to the matching HTML files, use a real HTTP 404 response with `404.html`, and configure redirects for trailing slashes and public HTML aliases. The existing contact form uses the Vercel function and its Bale environment variables when deployed there. [Contact configuration](README.md#contact-messages-through-bale-on-vercel)
 
@@ -128,3 +128,11 @@ No deployment or external configuration changes were made as part of this audit.
 - For a project detail, add a lowercase, hyphen-separated slug and publishable content to `src/features/projects/data/projects.ts`. The projects index, pre-render list, route metadata and sitemap derive from those entries.
 - Use informative alt text or an empty alt attribute according to the image's purpose. Size images and use responsive sources for large artwork. Add structured data only when it reflects visible content. Keep same-page fragment entries out of the sitemap.
 - Rebuild, inspect the new HTML with JavaScript disabled, check its canonical, sitemap entry and links, and verify its hosted status after publication.
+
+## 14. Brand metadata follow-up — December 21, 2026
+
+Updated the `seo` branch's existing metadata system with the CodeKilid English name, Persian brand aliases in `WebSite` and `Organization` schema, `fa-IR` structured-data language, descriptive page titles, and large image preview permission. A branded 1200 × 630 PNG replaces the generic social images; its editable HTML artwork is in `scripts/social-preview.html`. The structured-data logo continues to use the existing public SVG favicon.
+
+The default production origin is now `https://www.codekilid.com`. `SITE_ORIGIN` remains available for an explicit override. Public page prerendering, client navigation metadata updates, preview `noindex`, and the custom 404 behavior are retained. The original Lighthouse measurements above describe the previous audit and have not been rerun for this follow-up.
+
+Run `npm run test:seo` to build and validate the generated HTML, route-specific metadata, schema brand aliases, production/preview indexing directives, referenced assets, sitemap, and social image dimensions. Live domain redirects and Search Console submission still require deployment verification.

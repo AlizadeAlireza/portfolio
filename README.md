@@ -16,13 +16,18 @@ The React Router layout renders a shared header, footer, and main content. Publi
 ```sh
 npm run lint
 npm run test:contact
+npm run test:seo
 npm run build
 npm run preview
 ```
 
 The build produces a static site in `dist/`. React pre-renders each public URL with its Persian content and metadata, then hydrates it in the browser. The transient `dist-ssr/` directory is only used during the build.
 
-Set `SITE_ORIGIN` to the canonical production HTTPS origin, without a trailing slash. On Vercel the build can use `VERCEL_PROJECT_PRODUCTION_URL` when `SITE_ORIGIN` is absent. A local build without an origin omits the canonical, absolute social image, and sitemap. Vercel preview builds use a `noindex` directive.
+The canonical production origin defaults to `https://www.codekilid.com`. Set `SITE_ORIGIN` to override it with another HTTPS origin. Builds include route-specific canonical URLs, absolute social image URLs, and a sitemap without needing a Vercel environment variable. Vercel preview and development builds use a `noindex` directive; production builds allow indexing. The social preview is `public/og-image.png` (1200 × 630), and site/organization schema includes the English brand and Persian alternate spellings.
+
+The social artwork source is `scripts/social-preview.html`. To regenerate the PNG, open it in a browser and capture it at 1200 × 630 pixels, allowing the local font to load first. Rebuild after replacing the PNG.
+
+`npm run test:seo` builds the site and checks the emitted content, route metadata, indexing directives, schema, asset references, sitemap, and preview image dimensions. Set `VERCEL_ENV=preview` to run the same checks against a preview build.
 
 Vercel serves pre-rendered pages at their extensionless routes and handles unmatched URLs with a 404. On another static host, map extensionless routes to their matching HTML, serve `404.html` with HTTP 404, and redirect trailing slashes and public `.html` aliases to their canonical URLs. See [SEO_REPORT.md](SEO_REPORT.md) for indexing setup and the deployment checklist.
 
