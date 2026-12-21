@@ -4,6 +4,7 @@ type Organization = {
   '@type': 'Organization'
   '@id': string
   name: string
+  alternateName: string[]
   url: string
   logo: string
 }
@@ -12,6 +13,7 @@ type WebSite = {
   '@type': 'WebSite'
   '@id': string
   name: string
+  alternateName: string[]
   url: string
   inLanguage: string
   publisher: Reference
@@ -34,7 +36,7 @@ export type StructuredData = {
 }
 
 export function buildStructuredData(
-  site: { origin: string; name: string; language: string },
+  site: { origin: string; name: string; alternateName: string[]; language: string },
   url: string,
   page: { title: string; description: string; pageType?: WebPage['@type'] },
 ): StructuredData {
@@ -48,6 +50,7 @@ export function buildStructuredData(
         '@type': 'Organization',
         '@id': organizationId,
         name: site.name,
+        alternateName: site.alternateName,
         url: home,
         logo: new URL('/favicon.svg', home).href,
       },
@@ -55,6 +58,7 @@ export function buildStructuredData(
         '@type': 'WebSite',
         '@id': websiteId,
         name: site.name,
+        alternateName: site.alternateName,
         url: home,
         inLanguage: site.language,
         publisher: { '@id': organizationId },
