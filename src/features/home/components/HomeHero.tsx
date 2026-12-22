@@ -25,11 +25,13 @@ const trendTileClass =
 const chartBarClass = "flex-1 rounded-[1cqw]";
 
 const statClass =
-  "flex min-w-32 flex-col-reverse pe-[clamp(1rem,4vw,4.5rem)] min-[90rem]:min-w-[12.75rem]";
+  "flex flex-row-reverse items-baseline justify-end gap-2 whitespace-nowrap pe-[clamp(1rem,4vw,4.5rem)] min-[90rem]:min-w-[12.75rem]";
 const statLabelClass =
   "text-[length:clamp(0.94rem,2.3vw,1.25rem)] leading-[1.3] text-hero-muted";
 const statValueClass =
   "text-right font-system text-[length:clamp(1.5rem,4vw,2rem)] leading-[1.15] font-extrabold";
+const trustTagClass =
+  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1";
 
 function HeroIcon({ name }: { name: keyof typeof iconPaths }) {
   return (
@@ -206,8 +208,7 @@ export default function HomeHero() {
             id="hero-title"
             className="mb-4 text-[length:clamp(2.5rem,10vw,4rem)] leading-[1.2] font-extrabold tracking-tight lg:mb-[1.55rem] lg:text-[length:clamp(3.5rem,4.2vw,5rem)]"
           >
-            <span className="block">با نوآوری </span>
-            <span className="block">آینده ای متفاوت</span>
+            <span className="block">کسب‌وکار با شما، </span>
             <span className="flex min-h-[1.28em] items-baseline gap-[0.15em]">
               <span
                 aria-hidden="true"
@@ -215,7 +216,7 @@ export default function HomeHero() {
               >
                 {"{"}
               </span>
-              می‌سازیم
+              فناوری با ما
               <span
                 aria-hidden="true"
                 className="font-[family-name:monospace] text-[0.9em] text-brand-orange"
@@ -225,9 +226,7 @@ export default function HomeHero() {
             </span>
           </h1>
           <p className="mb-[1.35rem] text-[length:clamp(1rem,2.5vw,1.25rem)] leading-[1.65] text-hero-muted max-[22rem]:min-h-[5lh] min-[22rem]:max-[27rem]:min-h-[4lh] lg:mb-7 lg:text-[length:clamp(1.125rem,1.25vw,1.4375rem)] lg:leading-[1.45]">
-            ما راهکارهای نرم‌افزاری مقیاس‌پذیر و با کارایی بالا ارائه می‌دهیم که
-            برای نسل بعدی کسب‌وکارهای جهانی طراحی شده‌اند. از{" "}
-            <bdi lang="en">MVP</bdi> تا مقیاس بزرگ، در کنار رشد شما هستیم.
+            از طراحی و توسعه وب و اپلیکیشن تا هوش مصنوعی و بلاکچین، پروژه شما را با برنامه‌ریزی مشخص، شفافیت در هزینه و پشتیبانی مستمر پیش می‌بریم.
           </p>
           <div className="flex flex-wrap gap-2.5 [@media(width<=22rem)]:grid lg:gap-[clamp(0.7rem,1.25vw,1.5rem)]">
             <a
@@ -235,7 +234,7 @@ export default function HomeHero() {
               href="#contact"
             >
               <HeroIcon name="rocket" />
-              شروع پروژه
+              مشاوره رایگان
               <HeroIcon name="arrow" />
             </a>
             <Link
@@ -247,10 +246,16 @@ export default function HomeHero() {
             </Link>
           </div>
           <dl className="mt-6 flex items-center lg:mt-[2.3rem]">
-            <div className={statClass}>
-              <dt className={statLabelClass}>پروژه موفق</dt>
+            <div className={`${statClass} relative`}>
+              <dt className={statLabelClass}>دوره</dt>
               <dd className={statValueClass} dir="ltr">
-                +120
+                <a
+                  href="#courses"
+                  aria-label="مشاهده ۲ دوره آموزشی"
+                  className="rounded-sm after:absolute after:inset-0 hover:underline focus-visible:outline-hero-ink!"
+                >
+                  2
+                </a>
               </dd>
             </div>
             <div
@@ -258,10 +263,29 @@ export default function HomeHero() {
             >
               <dt className={statLabelClass}>دانشجو دوره</dt>
               <dd className={statValueClass} dir="ltr">
-                +800
+                <a
+                  href="https://maktabkhooneh.org/teacher/code-kilid/"
+                  className="rounded-sm hover:underline focus-visible:outline-hero-ink!"
+                >
+                  +700
+                </a>
               </dd>
             </div>
           </dl>
+          <ul className="mt-5 flex flex-wrap gap-2 text-xs leading-6 font-semibold sm:mt-6 sm:text-sm">
+            <li className={`${trustTagClass} border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300`}>
+              <span aria-hidden="true">✓</span>
+              برآورد اولیه هزینه و زمان
+            </li>
+            <li className={`${trustTagClass} border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300`}>
+              <span aria-hidden="true">✓</span>
+              قرارداد شفاف و مرحله‌ای
+            </li>
+            <li className={`${trustTagClass} border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300`}>
+              <span aria-hidden="true">✓</span>
+              پشتیبانی پس از تحویل
+            </li>
+          </ul>
         </div>
         <HeroArtwork />
       </div>
