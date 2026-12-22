@@ -206,8 +206,7 @@ export default function HomeHero() {
             id="hero-title"
             className="mb-4 text-[length:clamp(2.5rem,10vw,4rem)] leading-[1.2] font-extrabold tracking-tight lg:mb-[1.55rem] lg:text-[length:clamp(3.5rem,4.2vw,5rem)]"
           >
-            <span className="block">با نوآوری </span>
-            <span className="block">آینده ای متفاوت</span>
+            <span className="block">کسب‌وکار با شما، </span>
             <span className="flex min-h-[1.28em] items-baseline gap-[0.15em]">
               <span
                 aria-hidden="true"
@@ -215,7 +214,7 @@ export default function HomeHero() {
               >
                 {"{"}
               </span>
-              می‌سازیم
+              فناوری با ما
               <span
                 aria-hidden="true"
                 className="font-[family-name:monospace] text-[0.9em] text-brand-orange"
@@ -225,9 +224,7 @@ export default function HomeHero() {
             </span>
           </h1>
           <p className="mb-[1.35rem] text-[length:clamp(1rem,2.5vw,1.25rem)] leading-[1.65] text-hero-muted max-[22rem]:min-h-[5lh] min-[22rem]:max-[27rem]:min-h-[4lh] lg:mb-7 lg:text-[length:clamp(1.125rem,1.25vw,1.4375rem)] lg:leading-[1.45]">
-            ما راهکارهای نرم‌افزاری مقیاس‌پذیر و با کارایی بالا ارائه می‌دهیم که
-            برای نسل بعدی کسب‌وکارهای جهانی طراحی شده‌اند. از{" "}
-            <bdi lang="en">MVP</bdi> تا مقیاس بزرگ، در کنار رشد شما هستیم.
+            از طراحی و توسعه وب و اپلیکیشن تا هوش مصنوعی و بلاکچین، پروژه شما را با برنامه‌ریزی مشخص، شفافیت در هزینه و پشتیبانی مستمر پیش می‌بریم.
           </p>
           <div className="flex flex-wrap gap-2.5 [@media(width<=22rem)]:grid lg:gap-[clamp(0.7rem,1.25vw,1.5rem)]">
             <a
@@ -235,7 +232,7 @@ export default function HomeHero() {
               href="#contact"
             >
               <HeroIcon name="rocket" />
-              شروع پروژه
+              مشاوره رایگان
               <HeroIcon name="arrow" />
             </a>
             <Link
