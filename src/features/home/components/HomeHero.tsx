@@ -247,10 +247,16 @@ export default function HomeHero() {
             </Link>
           </div>
           <dl className="mt-6 flex items-center lg:mt-[2.3rem]">
-            <div className={statClass}>
+            <div className={`${statClass} relative`}>
               <dt className={statLabelClass}>دوره</dt>
               <dd className={statValueClass} dir="ltr">
-                2
+                <a
+                  href="#courses"
+                  aria-label="مشاهده ۲ دوره آموزشی"
+                  className="rounded-sm after:absolute after:inset-0 hover:underline focus-visible:outline-hero-ink!"
+                >
+                  2
+                </a>
               </dd>
             </div>
             <div
