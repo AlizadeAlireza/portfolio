@@ -30,6 +30,8 @@ const statLabelClass =
   "text-[length:clamp(0.94rem,2.3vw,1.25rem)] leading-[1.3] text-hero-muted";
 const statValueClass =
   "text-right font-system text-[length:clamp(1.5rem,4vw,2rem)] leading-[1.15] font-extrabold";
+const trustTagClass =
+  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1";
 
 function HeroIcon({ name }: { name: keyof typeof iconPaths }) {
   return (
@@ -270,6 +272,20 @@ export default function HomeHero() {
               </dd>
             </div>
           </dl>
+          <ul className="mt-5 flex flex-wrap gap-2 text-xs leading-6 font-semibold sm:mt-6 sm:text-sm">
+            <li className={`${trustTagClass} border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300`}>
+              <span aria-hidden="true">✓</span>
+              برآورد اولیه هزینه و زمان
+            </li>
+            <li className={`${trustTagClass} border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300`}>
+              <span aria-hidden="true">✓</span>
+              قرارداد شفاف و مرحله‌ای
+            </li>
+            <li className={`${trustTagClass} border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300`}>
+              <span aria-hidden="true">✓</span>
+              پشتیبانی پس از تحویل
+            </li>
+          </ul>
         </div>
         <HeroArtwork />
       </div>
