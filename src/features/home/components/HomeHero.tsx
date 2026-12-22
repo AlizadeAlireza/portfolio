@@ -25,7 +25,7 @@ const trendTileClass =
 const chartBarClass = "flex-1 rounded-[1cqw]";
 
 const statClass =
-  "flex min-w-32 flex-col-reverse pe-[clamp(1rem,4vw,4.5rem)] min-[90rem]:min-w-[12.75rem]";
+  "flex flex-row-reverse items-baseline justify-end gap-2 whitespace-nowrap pe-[clamp(1rem,4vw,4.5rem)] min-[90rem]:min-w-[12.75rem]";
 const statLabelClass =
   "text-[length:clamp(0.94rem,2.3vw,1.25rem)] leading-[1.3] text-hero-muted";
 const statValueClass =
