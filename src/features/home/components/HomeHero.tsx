@@ -248,9 +248,9 @@ export default function HomeHero() {
           </div>
           <dl className="mt-6 flex items-center lg:mt-[2.3rem]">
             <div className={statClass}>
-              <dt className={statLabelClass}>پروژه موفق</dt>
+              <dt className={statLabelClass}>دوره</dt>
               <dd className={statValueClass} dir="ltr">
-                +120
+                2
               </dd>
             </div>
             <div
@@ -258,7 +258,12 @@ export default function HomeHero() {
             >
               <dt className={statLabelClass}>دانشجو دوره</dt>
               <dd className={statValueClass} dir="ltr">
-                +800
+                <a
+                  href="https://maktabkhooneh.org/teacher/code-kilid/"
+                  className="rounded-sm hover:underline focus-visible:outline-hero-ink!"
+                >
+                  +700
+                </a>
               </dd>
             </div>
           </dl>
